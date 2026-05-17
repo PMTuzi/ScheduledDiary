@@ -1,0 +1,292 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F0D53A69EB9F43BEBFD6CB84 /* ContentView.swift */ = {isa = PBXBuildFile; fileRef = EF1D564344BF4300889B22BD /* ContentView.swift */; };
+		227526FB739F4D999C9A74A8 /* HouGuWuYouApp.swift */ = {isa = PBXBuildFile; fileRef = 83AFF03D5DDF43709FB69593 /* HouGuWuYouApp.swift */; };
+		204971F40FD447E682312291 /* CheckIn.swift */ = {isa = PBXBuildFile; fileRef = 55F85A05182344679DD3706E /* CheckIn.swift */; };
+		954535281F674509A9B189C9 /* GuardStatus.swift */ = {isa = PBXBuildFile; fileRef = CBE262DCA4574F059F364512 /* GuardStatus.swift */; };
+		22BB99129AA84D83BD454A15 /* GuardianContact.swift */ = {isa = PBXBuildFile; fileRef = 15CD624C5CE7492089AF3DA9 /* GuardianContact.swift */; };
+		40A884D8BC214FF4ADFF8BA4 /* SealedLetter.swift */ = {isa = PBXBuildFile; fileRef = 7EAC62AF9AE540F19F059AE8 /* SealedLetter.swift */; };
+		5E901D344FC047F780196AD4 /* TimeLetter.swift */ = {isa = PBXBuildFile; fileRef = 5D8F709C91BF41B9AF393CCB /* TimeLetter.swift */; };
+		152C21FF79E24C43B31A4D7A /* User.swift */ = {isa = PBXBuildFile; fileRef = AE968A25D92743B782D71B42 /* User.swift */; };
+		C044D4BC2ADD45618D7F4E8C /* WishCard.swift */ = {isa = PBXBuildFile; fileRef = 5A15E03D93BE4CC981781041 /* WishCard.swift */; };
+		797163682C5941AEBAC7201D /* GuardianSettingsView.swift */ = {isa = PBXBuildFile; fileRef = BF80D2B46EB043B0B4D3B440 /* GuardianSettingsView.swift */; };
+		A2D7605F86CC47D5B4318BE8 /* MailboxView.swift */ = {isa = PBXBuildFile; fileRef = AF3E3B90E6D24AD693381588 /* MailboxView.swift */; };
+		AF82899750CB4AB5AFAD4CAA /* MoodCalendarView.swift */ = {isa = PBXBuildFile; fileRef = 45810B6A1DD244CF971B7C95 /* MoodCalendarView.swift */; };
+		88EEB18E7B444737B3592172 /* NewLetterView.swift */ = {isa = PBXBuildFile; fileRef = EC6B3AFBFA4F4464BDE92608 /* NewLetterView.swift */; };
+		0D34DDC495DD400DA6C8F650 /* ProfileView.swift */ = {isa = PBXBuildFile; fileRef = 7CD23923E7C9479396FF938E /* ProfileView.swift */; };
+		233C901174614BFBBF6509B3 /* TodayView.swift */ = {isa = PBXBuildFile; fileRef = F9D11C9341F14396BB9F4FEE /* TodayView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		EF1D564344BF4300889B22BD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		83AFF03D5DDF43709FB69593 /* HouGuWuYouApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouGuWuYouApp.swift; sourceTree = "<group>"; };
+		55F85A05182344679DD3706E /* CheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckIn.swift; sourceTree = "<group>"; };
+		CBE262DCA4574F059F364512 /* GuardStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardStatus.swift; sourceTree = "<group>"; };
+		15CD624C5CE7492089AF3DA9 /* GuardianContact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardianContact.swift; sourceTree = "<group>"; };
+		7EAC62AF9AE540F19F059AE8 /* SealedLetter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SealedLetter.swift; sourceTree = "<group>"; };
+		5D8F709C91BF41B9AF393CCB /* TimeLetter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeLetter.swift; sourceTree = "<group>"; };
+		AE968A25D92743B782D71B42 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		5A15E03D93BE4CC981781041 /* WishCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WishCard.swift; sourceTree = "<group>"; };
+		BF80D2B46EB043B0B4D3B440 /* GuardianSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardianSettingsView.swift; sourceTree = "<group>"; };
+		AF3E3B90E6D24AD693381588 /* MailboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailboxView.swift; sourceTree = "<group>"; };
+		45810B6A1DD244CF971B7C95 /* MoodCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodCalendarView.swift; sourceTree = "<group>"; };
+		EC6B3AFBFA4F4464BDE92608 /* NewLetterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewLetterView.swift; sourceTree = "<group>"; };
+		7CD23923E7C9479396FF938E /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		F9D11C9341F14396BB9F4FEE /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		8455996F06EF4EACBA071927 /* HouGuWuYou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HouGuWuYou.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D2420C953DA549FA9E077C88 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8F168156E9A44606A24ACFEF = {
+			isa = PBXGroup;
+			children = (
+				EDF88BE38607430785C7397D /* App */,
+				1ACAFECC71C04324A9F86279 /* Models */,
+				F179DB57B01543E59F1BB70D /* Views */,
+			);
+			sourceTree = "<group>";
+		};
+		EDF88BE38607430785C7397D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				EF1D564344BF4300889B22BD /* ContentView.swift */,
+				83AFF03D5DDF43709FB69593 /* HouGuWuYouApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1ACAFECC71C04324A9F86279 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				55F85A05182344679DD3706E /* CheckIn.swift */,
+				CBE262DCA4574F059F364512 /* GuardStatus.swift */,
+				15CD624C5CE7492089AF3DA9 /* GuardianContact.swift */,
+				7EAC62AF9AE540F19F059AE8 /* SealedLetter.swift */,
+				5D8F709C91BF41B9AF393CCB /* TimeLetter.swift */,
+				AE968A25D92743B782D71B42 /* User.swift */,
+				5A15E03D93BE4CC981781041 /* WishCard.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F179DB57B01543E59F1BB70D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BF80D2B46EB043B0B4D3B440 /* GuardianSettingsView.swift */,
+				AF3E3B90E6D24AD693381588 /* MailboxView.swift */,
+				45810B6A1DD244CF971B7C95 /* MoodCalendarView.swift */,
+				EC6B3AFBFA4F4464BDE92608 /* NewLetterView.swift */,
+				7CD23923E7C9479396FF938E /* ProfileView.swift */,
+				F9D11C9341F14396BB9F4FEE /* TodayView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5B24EFC7F5034D54B538C880 /* HouGuWuYou */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C207CACFD3F4FCDA7C5FBB7;
+			buildPhases = (
+				EBF768920A2F43ECBED4A229 /* Sources */,
+				D2420C953DA549FA9E077C88 /* Frameworks */,
+				996F8D201DA4469CA595A058 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HouGuWuYou;
+			productName = HouGuWuYou;
+			productReference = 8455996F06EF4EACBA071927 /* HouGuWuYou.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6339FED080BB499A9041C509 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					5B24EFC7F5034D54B538C880 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = 6ABB6C94E51A4FE3ACC248C8;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+			);
+			mainGroup = 8F168156E9A44606A24ACFEF;
+			productRefGroup = 8F168156E9A44606A24ACFEF;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5B24EFC7F5034D54B538C880 /* HouGuWuYou */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		996F8D201DA4469CA595A058 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EBF768920A2F43ECBED4A229 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0D53A69EB9F43BEBFD6CB84 /* ContentView.swift */,
+				227526FB739F4D999C9A74A8 /* HouGuWuYouApp.swift */,
+				204971F40FD447E682312291 /* CheckIn.swift */,
+				954535281F674509A9B189C9 /* GuardStatus.swift */,
+				22BB99129AA84D83BD454A15 /* GuardianContact.swift */,
+				40A884D8BC214FF4ADFF8BA4 /* SealedLetter.swift */,
+				5E901D344FC047F780196AD4 /* TimeLetter.swift */,
+				152C21FF79E24C43B31A4D7A /* User.swift */,
+				C044D4BC2ADD45618D7F4E8C /* WishCard.swift */,
+				797163682C5941AEBAC7201D /* GuardianSettingsView.swift */,
+				A2D7605F86CC47D5B4318BE8 /* MailboxView.swift */,
+				AF82899750CB4AB5AFAD4CAA /* MoodCalendarView.swift */,
+				88EEB18E7B444737B3592172 /* NewLetterView.swift */,
+				0D34DDC495DD400DA6C8F650 /* ProfileView.swift */,
+				233C901174614BFBBF6509B3 /* TodayView.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DDAA9FAD2C8349D681305EB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6E0E1B0FF8874ACD87F27401 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		49DFAD62775040C5AA8A0F71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.houguwuyou.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CE5E0DF3D24E4D1EA91B549F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.houguwuyou.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6ABB6C94E51A4FE3ACC248C8 /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDAA9FAD2C8349D681305EB8 /* Debug */,
+				6E0E1B0FF8874ACD87F27401 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6C207CACFD3F4FCDA7C5FBB7 /* Build configuration list for PBXNativeTarget */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				49DFAD62775040C5AA8A0F71 /* Debug */,
+				CE5E0DF3D24E4D1EA91B549F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 6339FED080BB499A9041C509 /* Project object */;
+}

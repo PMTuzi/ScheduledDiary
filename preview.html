@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后顾无忧 - 预览</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+            background: #f2f2f7; 
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh;
+        }
+        .phone {
+            width: 393px; height: 852px;
+            background: #f2f2f7;
+            border-radius: 44px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 2px #1a1a1a;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Status bar */
+        .status-bar {
+            height: 54px;
+            background: white;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        /* Content area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        /* Tab bar */
+        .tab-bar {
+            height: 83px;
+            background: white;
+            border-top: 0.5px solid #e5e5ea;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-around;
+            padding-top: 8px;
+            padding-bottom: 30px;
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tab-item svg { width: 24px; height: 24px; }
+        .tab-item span { font-size: 10px; color: #8e8e93; }
+        .tab-item.active svg { color: #34c759; }
+        .tab-item.active span { color: #34c759; font-weight: 600; }
+
+        /* === Today Tab === */
+        .today-content { padding: 16px; }
+        .plant-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            margin-bottom: 16px;
+        }
+        .plant-emoji { font-size: 64px; margin: 8px 0; display: inline-block; }
+        .plant-emoji.grow { animation: grow 0.5s ease-out; }
+        @keyframes grow { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        .day-count { font-size: 18px; margin: 8px 0; }
+        .day-count strong { font-size: 24px; color: #34c759; }
+        .progress-bar {
+            height: 6px;
+            background: #e5e5ea;
+            border-radius: 3px;
+            margin: 12px 40px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #34c759;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        .plant-hint { font-size: 12px; color: #8e8e93; margin-top: 8px; }
+
+        .checkin-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            margin-bottom: 16px;
+        }
+        .checkin-title { font-size: 17px; font-weight: 600; margin-bottom: 16px; }
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .mood-btn {
+            font-size: 32px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.15s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mood-btn:hover { background: #f2f2f7; }
+        .mood-btn.selected { background: rgba(52,199,89,0.15); transform: scale(1.15); }
+        .note-input {
+            width: 100%;
+            border: none;
+            background: #f2f2f7;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            resize: none;
+            height: 60px;
+            outline: none;
+            font-family: inherit;
+            margin-bottom: 16px;
+        }
+        .checkin-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            color: white;
+            background: #d1d1d6;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .checkin-btn.active { background: #34c759; }
+        .checked-in {
+            text-align: center;
+            padding: 20px;
+        }
+        .checked-in .icon { font-size: 48px; margin-bottom: 8px; }
+        .checked-in .title { font-size: 17px; font-weight: 600; color: #34c759; }
+        .checked-in .subtitle { font-size: 13px; color: #8e8e93; margin-top: 4px; }
+
+        /* === Mailbox Tab === */
+        .mailbox-content { padding: 16px; }
+        .segment-control {
+            display: flex;
+            background: #e5e5ea;
+            border-radius: 8px;
+            padding: 2px;
+            margin-bottom: 16px;
+        }
+        .segment-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #8e8e93;
+            cursor: pointer;
+            border-radius: 7px;
+            transition: all 0.2s;
+        }
+        .segment-btn.active {
+            background: white;
+            color: #1c1c1e;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .letter-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            cursor: pointer;
+        }
+        .letter-card:active { background: #f2f2f7; }
+        .letter-icon { font-size: 24px; width: 40px; text-align: center; color: #34c759; }
+        .letter-info { flex: 1; }
+        .letter-title { font-size: 15px; font-weight: 500; }
+        .letter-subtitle { font-size: 12px; color: #8e8e93; margin-top: 2px; }
+        .letter-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(52,199,89,0.1);
+            color: #34c759;
+        }
+        .letter-arrow { color: #c7c7cc; font-size: 13px; }
+        .fab-btn {
+            position: fixed;
+            bottom: 110px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #34c759;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(52,199,89,0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 10;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8e8e93;
+        }
+        .empty-state .icon { font-size: 40px; opacity: 0.5; margin-bottom: 12px; }
+        .empty-state .title { font-size: 17px; font-weight: 600; }
+        .empty-state .subtitle { font-size: 13px; margin-top: 4px; }
+
+        /* === Profile Tab === */
+        .profile-content { padding: 0; }
+        .profile-header {
+            background: white;
+            padding: 20px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .avatar {
+            width: 56px; height: 56px;
+            background: rgba(52,199,89,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #34c759;
+        }
+        .profile-name { font-size: 17px; font-weight: 600; }
+        .profile-subtitle { font-size: 13px; color: #8e8e93; }
+        .settings-group {
+            background: white;
+            border-radius: 12px;
+            margin: 0 16px 16px;
+            overflow: hidden;
+        }
+        .settings-item {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 0.5px solid #e5e5ea;
+            cursor: pointer;
+        }
+        .settings-item:last-child { border-bottom: none; }
+        .settings-item:active { background: #f2f2f7; }
+        .settings-icon { color: #34c759; width: 24px; text-align: center; }
+        .settings-label { flex: 1; font-size: 15px; }
+        .settings-value { font-size: 14px; color: #8e8e93; }
+        .settings-arrow { color: #c7c7cc; font-size: 12px; }
+        .logout { color: #ff3b30; text-align: center; }
+        .logout .settings-label { color: #ff3b30; }
+
+        /* Guardian Settings Sheet */
+        .sheet-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 100;
+            display: none;
+        }
+        .sheet-overlay.show { display: block; }
+        .sheet {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: #f2f2f7;
+            border-radius: 16px 16px 0 0;
+            max-height: 85%;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .sheet-overlay.show .sheet { transform: translateY(0); }
+        .sheet-header {
+            background: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 0.5px solid #e5e5ea;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .sheet-title { font-size: 17px; font-weight: 600; }
+        .sheet-close { color: #34c759; font-size: 15px; background: none; border: none; cursor: pointer; }
+        .sheet-section {
+            background: white;
+            margin: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .sheet-section-header {
+            font-size: 13px;
+            color: #8e8e93;
+            text-transform: uppercase;
+            padding: 8px 16px 4px;
+        }
+        .sheet-section-footer {
+            font-size: 12px;
+            color: #8e8e93;
+            padding: 4px 16px 12px;
+        }
+        .toggle-row {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 0.5px solid #e5e5ea;
+        }
+        .toggle-row:last-child { border-bottom: none; }
+        .toggle-label { font-size: 15px; font-weight: 500; }
+        .toggle-sub { font-size: 12px; color: #8e8e93; }
+        .toggle-switch {
+            width: 51px; height: 31px;
+            border-radius: 16px;
+            background: #e5e5ea;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .toggle-switch.on { background: #34c759; }
+        .toggle-switch::after {
+            content: '';
+            width: 27px; height: 27px;
+            border-radius: 50%;
+            background: white;
+            position: absolute;
+            top: 2px; left: 2px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .toggle-switch.on::after { transform: translateX(20px); }
+        .signal-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+        }
+        .signal-bar {
+            width: 6px;
+            border-radius: 2px;
+            background: #d1d1d6;
+        }
+        .signal-bar.active { background: #34c759; }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+        }
+        .flow-icon { width: 24px; text-align: center; font-size: 16px; }
+        .flow-title { font-size: 14px; flex: 1; }
+        .flow-time { font-size: 12px; color: #8e8e93; }
+    </style>
+</head>
+<body>
+    <div class="phone" id="phone">
+        <!-- Status Bar -->
+        <div class="status-bar">9:41</div>
+
+        <!-- Content -->
+        <div class="content" id="content"></div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <div class="tab-item active" onclick="switchTab(0)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <span>今日</span>
+            </div>
+            <div class="tab-item" onclick="switchTab(1)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M6 12h4M6 16h6"/></svg>
+                <span>信箱</span>
+            </div>
+            <div class="tab-item" onclick="switchTab(2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+                <span>我的</span>
+            </div>
+        </div>
+
+        <!-- Guardian Sheet -->
+        <div class="sheet-overlay" id="guardianSheet">
+            <div class="sheet">
+                <div class="sheet-header">
+                    <span class="sheet-title">守护设置</span>
+                    <button class="sheet-close" onclick="closeGuardian()">完成</button>
+                </div>
+                <div class="sheet-section-header">守护模式</div>
+                <div class="sheet-section">
+                    <div class="toggle-row">
+                        <div>
+                            <div class="toggle-label">守护模式</div>
+                            <div class="toggle-sub" id="guardianStatus">未开启</div>
+                        </div>
+                        <div class="toggle-switch" id="guardianToggle" onclick="toggleGuardian()"></div>
+                    </div>
+                </div>
+                <div id="guardianDetails" style="display:none">
+                    <div class="sheet-section-header">信号状态</div>
+                    <div class="sheet-section">
+                        <div class="toggle-row">
+                            <span class="toggle-label">当前信号</span>
+                            <div style="display:flex;align-items:center;gap:8px">
+                                <div class="signal-bars">
+                                    <div class="signal-bar active" style="height:12px"></div>
+                                    <div class="signal-bar active" style="height:16px"></div>
+                                    <div class="signal-bar active" style="height:20px"></div>
+                                    <div class="signal-bar active" style="height:24px"></div>
+                                </div>
+                                <span style="font-size:12px;color:#34c759">信号满格</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-section-header">打卡周期</div>
+                    <div class="sheet-section">
+                        <div class="toggle-row">
+                            <span class="toggle-label">打卡周期</span>
+                            <span class="settings-value">每天</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label">守护触发条件</span>
+                            <span class="settings-value">超过2天未打卡</span>
+                        </div>
+                    </div>
+                    <div class="sheet-section-header">守护联系人</div>
+                    <div class="sheet-section">
+                        <div class="toggle-row">
+                            <div>
+                                <div class="toggle-label">妈妈</div>
+                                <div style="font-size:12px;color:#8e8e93">138****5678 · 父母</div>
+                            </div>
+                        </div>
+                        <div class="toggle-row" style="color:#34c759;justify-content:center">
+                            <span style="font-size:15px">+ 添加守护联系人</span>
+                        </div>
+                    </div>
+                    <div class="sheet-section-header">守护流程</div>
+                    <div class="sheet-section">
+                        <div class="flow-step">
+                            <span class="flow-icon" style="color:#007aff">🔔</span>
+                            <span class="flow-title">APP推送</span>
+                            <span class="flow-time">第1天</span>
+                        </div>
+                        <div class="flow-step">
+                            <span class="flow-icon" style="color:#ff9500">💬</span>
+                            <span class="flow-title">短信通知</span>
+                            <span class="flow-time">第3天</span>
+                        </div>
+                        <div class="flow-step">
+                            <span class="flow-icon" style="color:#ff3b30">📞</span>
+                            <span class="flow-title">电话联系</span>
+                            <span class="flow-time">第7天</span>
+                        </div>
+                        <div class="flow-step">
+                            <span class="flow-icon" style="color:#34c759">💝</span>
+                            <span class="flow-title">点亮心愿信</span>
+                            <span class="flow-time">再等7天后</span>
+                        </div>
+                    </div>
+                    <div class="sheet-section-footer">如果超过2天未打卡且无法联系到你，将依次通过以上方式联系你。如果均未收到回复，将点亮你的心愿信。</div>
+                    <div style="height:40px"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 0;
+        let selectedMood = null;
+        let checkedIn = false;
+        let consecutiveDays = 23;
+        let mailboxSegment = 0;
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-item').forEach((el, i) => {
+                el.classList.toggle('active', i === tab);
+            });
+            render();
+        }
+
+        function selectMood(el, mood) {
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedMood = mood;
+            document.getElementById('checkinBtn').classList.toggle('active', !!selectedMood);
+        }
+
+        function checkIn() {
+            if (!selectedMood) return;
+            checkedIn = true;
+            consecutiveDays++;
+            render();
+            // Animate plant
+            const plant = document.querySelector('.plant-emoji');
+            if (plant) plant.classList.add('grow');
+        }
+
+        function switchMailboxSegment(seg) {
+            mailboxSegment = seg;
+            render();
+        }
+
+        function openGuardian() {
+            document.getElementById('guardianSheet').classList.add('show');
+        }
+
+        function closeGuardian() {
+            document.getElementById('guardianSheet').classList.remove('show');
+        }
+
+        function toggleGuardian() {
+            const toggle = document.getElementById('guardianToggle');
+            const details = document.getElementById('guardianDetails');
+            const status = document.getElementById('guardianStatus');
+            toggle.classList.toggle('on');
+            const isOn = toggle.classList.contains('on');
+            details.style.display = isOn ? 'block' : 'none';
+            status.textContent = isOn ? '已开启，默默守候' : '未开启';
+        }
+
+        function render() {
+            const content = document.getElementById('content');
+            if (currentTab === 0) {
+                content.innerHTML = renderToday();
+            } else if (currentTab === 1) {
+                content.innerHTML = renderMailbox();
+            } else {
+                content.innerHTML = renderProfile();
+            }
+        }
+
+        function renderToday() {
+            const progress = (consecutiveDays / 99) * 100;
+            const stage = consecutiveDays >= 66 ? '🌸' : consecutiveDays >= 25 ? '🌿' : consecutiveDays >= 1 ? '🌱' : '🟤';
+            
+            if (checkedIn) {
+                return `<div class="today-content">
+                    <div class="plant-card">
+                        <div class="plant-emoji grow">${stage}</div>
+                        <div class="day-count">第 <strong>${consecutiveDays}</strong> 天</div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+                        <div class="plant-hint">连续打卡99天，领取一盆真实的植物 🌱</div>
+                    </div>
+                    <div class="checkin-card">
+                        <div class="checked-in">
+                            <div class="icon">✅</div>
+                            <div class="title">今天已打卡</div>
+                            <div class="subtitle">明天再来记录心情吧 🌱</div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            return `<div class="today-content">
+                <div class="plant-card">
+                    <div class="plant-emoji">${stage}</div>
+                    <div class="day-count">第 <strong>${consecutiveDays}</strong> 天</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+                    <div class="plant-hint">连续打卡99天，领取一盆真实的植物 🌱</div>
+                </div>
+                <div class="checkin-card">
+                    <div class="checkin-title">今天心情怎么样？</div>
+                    <div class="mood-grid">
+                        <button class="mood-btn" onclick="selectMood(this,'😊')">😊</button>
+                        <button class="mood-btn" onclick="selectMood(this,'😢')">😢</button>
+                        <button class="mood-btn" onclick="selectMood(this,'😡')">😡</button>
+                        <button class="mood-btn" onclick="selectMood(this,'🥰')">🥰</button>
+                        <button class="mood-btn" onclick="selectMood(this,'😴')">😴</button>
+                        <button class="mood-btn" onclick="selectMood(this,'🤗')">🤗</button>
+                        <button class="mood-btn" onclick="selectMood(this,'😤')">😤</button>
+                        <button class="mood-btn" onclick="selectMood(this,'🥳')">🥳</button>
+                        <button class="mood-btn" onclick="selectMood(this,'😌')">😌</button>
+                        <button class="mood-btn" onclick="selectMood(this,'😰')">😰</button>
+                    </div>
+                    <textarea class="note-input" placeholder="今天的心情..."></textarea>
+                    <button class="checkin-btn" id="checkinBtn" onclick="checkIn()">
+                        🌱 打卡
+                    </button>
+                </div>
+            </div>`;
+        }
+
+        function renderMailbox() {
+            const seg0 = mailboxSegment === 0 ? 'active' : '';
+            const seg1 = mailboxSegment === 1 ? 'active' : '';
+            
+            let listHTML = '';
+            if (mailboxSegment === 0) {
+                listHTML = `
+                    <div class="letter-card">
+                        <div class="letter-icon">💌</div>
+                        <div class="letter-info">
+                            <div class="letter-title">给2027年的自己</div>
+                            <div class="letter-subtitle">还有128天送达</div>
+                        </div>
+                        <span class="letter-arrow">›</span>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-icon">💌</div>
+                        <div class="letter-info">
+                            <div class="letter-title">妈妈生日那天的信</div>
+                            <div class="letter-subtitle">还有93天送达 <span class="letter-badge">每年重逢</span></div>
+                        </div>
+                        <span class="letter-arrow">›</span>
+                    </div>
+                    <div style="font-size:13px;color:#8e8e93;padding:12px 4px 4px">封存信</div>
+                    <div class="letter-card">
+                        <div class="letter-icon" style="color:#ff9500">🔒</div>
+                        <div class="letter-info">
+                            <div class="letter-title">新年愿望</div>
+                            <div class="letter-subtitle">还有365天开启</div>
+                        </div>
+                        <span class="letter-arrow">›</span>
+                    </div>`;
+            } else {
+                listHTML = `
+                    <div class="letter-card">
+                        <div class="letter-icon">📝</div>
+                        <div class="letter-info">
+                            <div class="letter-title">给妈妈的话</div>
+                            <div class="letter-subtitle">留言卡</div>
+                        </div>
+                        <span class="letter-arrow">›</span>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-icon">💫</div>
+                        <div class="letter-info">
+                            <div class="letter-title">想去北海道</div>
+                            <div class="letter-subtitle">心愿卡</div>
+                        </div>
+                        <span class="letter-arrow">›</span>
+                    </div>
+                    <div class="letter-card">
+                        <div class="letter-icon">📎</div>
+                        <div class="letter-info">
+                            <div class="letter-title">我的账号信息</div>
+                            <div class="letter-subtitle">备忘卡</div>
+                        </div>
+                        <span class="letter-arrow">›</span>
+                    </div>`;
+            }
+
+            const fabText = mailboxSegment === 0 ? '+ 新建时光信' : '+ 新建心愿信';
+
+            return `<div class="mailbox-content">
+                <div style="display:flex;justify-content:flex-end;padding:0 0 8px">
+                    <button onclick="openGuardian()" style="background:none;border:none;color:#34c759;font-size:22px;cursor:pointer">🛡️</button>
+                </div>
+                <div class="segment-control">
+                    <button class="segment-btn ${seg0}" onclick="switchMailboxSegment(0)">时光信</button>
+                    <button class="segment-btn ${seg1}" onclick="switchMailboxSegment(1)">心愿信</button>
+                </div>
+                ${listHTML}
+                <button class="fab-btn" style="position:sticky;bottom:20px;left:50%;transform:translateX(0);margin:20px auto;display:flex;width:fit-content">${fabText}</button>
+            </div>`;
+        }
+
+        function renderProfile() {
+            return `<div class="profile-content">
+                <div class="profile-header">
+                    <div class="avatar">👤</div>
+                    <div>
+                        <div class="profile-name">小明</div>
+                        <div class="profile-subtitle">已打卡 23 天</div>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <div class="settings-item">
+                        <span class="settings-icon">📱</span>
+                        <span class="settings-label">手机号</span>
+                        <span class="settings-value">138****5678</span>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-icon">💬</span>
+                        <span class="settings-label">微信</span>
+                        <span class="settings-value" style="color:#34c759">已绑定</span>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-icon">🍎</span>
+                        <span class="settings-label">Apple</span>
+                        <span class="settings-value">未绑定</span>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <div class="settings-item">
+                        <span class="settings-icon">🌱</span>
+                        <span class="settings-label">实体植物兑换</span>
+                        <span class="settings-value">23/99天</span>
+                        <span class="settings-arrow">›</span>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <div class="settings-item">
+                        <span class="settings-icon">ℹ️</span>
+                        <span class="settings-label">关于</span>
+                        <span class="settings-arrow">›</span>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-icon">❓</span>
+                        <span class="settings-label">帮助与反馈</span>
+                        <span class="settings-arrow">›</span>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <div class="settings-item logout" style="justify-content:center">
+                        <span class="settings-label" style="text-align:center;color:#ff3b30">退出登录</span>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
